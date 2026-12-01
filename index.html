@@ -7,17 +7,18 @@
 <title>BURAK ASLAN BARBER SHOP</title>
 <style>
 :root{--bg:#111317;--card:#1a1d24;--card2:#232730;--bdr:#2c313d;--txt:#f3f4f6;--mut:#9ca3af;--blu:#5b8def;--blu-bg:#1e3a6e;--grn-bg:#163822;--grn-txt:#86efac;--red:#ef4444}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--txt);padding-bottom:84px}
 .hid{display:none!important}
 #lock{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
 .lbox{background:var(--card);border:1px solid var(--bdr);padding:28px 22px;border-radius:18px;width:100%;max-width:340px;text-align:center}
 input,select,textarea{width:100%;background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:12px 14px;border-radius:12px;font-size:14px;margin:6px 0 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blu)}
 label{font-size:12px;color:var(--mut);display:block;margin-top:4px}
 .btn{width:100%;background:var(--blu);color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
 .btn-sec{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--bdr);padding:13px;border-radius:12px;font-size:14px;font-weight:600;margin-top:8px;cursor:pointer}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--bdr);padding:15px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-header h1{font-size:16px;font-weight:700}
+header h1{font-size:16px;font-weight:700;letter-spacing:.4px}
 main{padding:14px 16px;max-width:560px;margin:0 auto}
 .dbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .dbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--bdr);background:var(--card);color:var(--txt);font-size:18px;cursor:pointer}
@@ -25,24 +26,25 @@ main{padding:14px 16px;max-width:560px;margin:0 auto}
 .pill{background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
 .pill.blu{background:var(--blu);border-color:var(--blu);color:#fff}
 .row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.tm{width:44px;font-size:13px;color:var(--mut)}
+.tm{width:44px;font-size:13px;color:var(--mut);font-weight:500;flex-shrink:0}
 .slot{flex:1;padding:14px 16px;border-radius:12px;font-size:14px;cursor:pointer}
-.emp{background:var(--grn-bg);color:var(--grn-txt)}
+.emp{background:var(--grn-bg);color:var(--grn-txt);font-weight:500}
 .bkd{background:var(--blu-bg);border-left:4px solid var(--blu);color:#fff}
 .don{background:var(--card2);border-left:4px solid #10b981;color:var(--mut)}
 .off{background:var(--card);color:var(--mut);text-align:center;padding:24px;border-radius:14px;font-size:14px}
 .wcard{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--bdr)}
 .wrow{display:flex;align-items:center;padding:15px 16px;border-bottom:1px solid var(--bdr);cursor:pointer}
+.wrow:last-child{border-bottom:none}
 .wday{width:64px;font-weight:700;font-size:15px}
 .wday.act{color:var(--blu)}
 .pbar{height:6px;background:var(--card2);border-radius:99px;margin-top:8px;overflow:hidden}
-.pfill{height:100%;background:var(--blu)}
+.pfill{height:100%;background:var(--blu);border-radius:99px}
 .ccard{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .days-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 14px}
 .dchk{background:var(--card);border:1px solid var(--bdr);padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
 .dchk.on{border-color:var(--blu);background:rgba(91,141,239,.12)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fab{position:fixed;right:18px;bottom:82px;width:56px;height:56px;border-radius:50%;background:var(--blu);color:#fff;border:none;font-size:28px;z-index:25;cursor:pointer}
+.fab{position:fixed;right:18px;bottom:82px;width:56px;height:56px;border-radius:50%;background:var(--blu);color:#fff;border:none;font-size:28px;box-shadow:0 4px 16px rgba(91,141,239,.4);z-index:25;cursor:pointer}
 nav{position:fixed;bottom:0;inset-x:0;background:var(--card);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 12px;z-index:30}
 nav button{background:none;border:none;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 nav button.act{color:var(--blu);font-weight:600}
@@ -85,12 +87,12 @@ nav button.act{color:var(--blu);font-weight:600}
 </main>
 
 <main id="t-set" class="hid">
-  <label>İşletme adı</label><input id="sName">
+  <label>İşletme adı (üst başlıkta görünür)</label><input id="sName">
   <div class="g2"><div><label>Mesai başlangıç</label><select id="sStart"></select></div><div><label>Mesai bitiş</label><select id="sEnd"></select></div></div>
   <label>Haftalık tatil günleri</label><div class="days-grid" id="offDaysGrid"></div>
   <div class="g2"><div><label>Öğle arası başlangıç</label><select id="lStart"></select></div><div><label>Öğle arası bitiş</label><select id="lEnd"></select></div></div>
-  <label>Hizmetler ve Fiyatları (Hizmet - Fiyat)</label><textarea id="sServices" rows="5"></textarea>
-  <label>WhatsApp onay mesajı notu</label><textarea id="sWaNote" rows="3"></textarea>
+  <label>Hizmetler ve Fiyatları (Her satıra: Hizmet - Fiyat)</label><textarea id="sServices" rows="5"></textarea>
+  <label>WhatsApp onay mesajının sonuna eklenecek not</label><textarea id="sWaNote" rows="3"></textarea>
   <label>Giriş Şifresi</label><input id="sPin" type="password" inputmode="numeric">
   <button class="btn" id="saveSetBtn">Ayarları kaydet</button>
   <button class="btn-sec" id="exportBtn">Yedek Dosyasını İndir</button>
@@ -105,9 +107,8 @@ nav button.act{color:var(--blu);font-weight:600}
   <button data-t="cust"><span style="font-size:18px">👥</span>Müşteriler</button>
   <button data-t="set"><span style="font-size:18px">⚙️</span>Ayarlar</button>
 </nav>
-
 <div id="bMod" class="mod hid"><div class="mbox">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Randevu</strong><button id="clsB" style="background:none;border:none;color:var(--mut);font-size:24px">&times;</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong id="bModTitle">Randevu</strong><button id="clsB" style="background:none;border:none;color:var(--mut);font-size:24px">&times;</button></div>
   <input type="hidden" id="bId">
   <div class="g2"><div><label>Saat</label><select id="bTime"></select></div><div><label>Hizmet</label><select id="bSrv"></select></div></div>
   <label>Müşteri Adı Soyadı</label><input id="bName" list="custDl" placeholder="Müşteri adı...">
@@ -124,141 +125,206 @@ nav button.act{color:var(--blu);font-weight:600}
   <div style="display:flex;justify-content:space-between;margin-bottom:12px"><strong>Müşteri Kaydı</strong><button id="clsC" style="background:none;border:none;color:var(--mut);font-size:24px">&times;</button></div>
   <label>Ad Soyad</label><input id="cNm" placeholder="Ad Soyad">
   <label>Telefon</label><input id="cPh" type="tel" placeholder="+90 5XX XXX XX XX">
-  <label>Özel Not</label><input id="cNt" placeholder="Saç modeli vb.">
+  <label>Özel Not</label><input id="cNt" placeholder="Saç modeli, favori kesim vb.">
   <button class="btn" id="savC">Müşteriyi Kaydet</button>
 </div></div>
+
 <script>
-const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-const defCfg={name:'BURAK ASLAN BARBER SHOP',start:'09:00',end:'22:00',off:[0],lStart:'Yok',lEnd:'Yok',services:'Saç - 850\nSakal - 500\nSaç+Sakal - 1350\nFön - 300',waNote:'Ödemelerde ibana gönderim olmayacaktır .Sadece NAKİT tercih ediyoruz. Anlayışınız için teşekkür ederiz. 🙌💐',pin:'1234'};
-let cfg=Object.assign({},defCfg,JSON.parse(localStorage.getItem('ba_cfg')||'{}'));
-let list=JSON.parse(localStorage.getItem('ba_list')||'[]');
-let custs=JSON.parse(localStorage.getItem('ba_cust')||'[]');
-let cur=new Date(), tab='day';
-const $=id=>document.getElementById(id), dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DAYS = Array.of('Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi');
+const defCfg = {name:'BURAK ASLAN BARBER SHOP',start:'09:00',end:'22:00',off:Array.of(0),lStart:'Yok',lEnd:'Yok',services:'Saç - 850\nSakal - 500\nSaç+Sakal - 1350\nFön - 300',waNote:'Ödemelerde ibana gönderim olmayacaktır .Sadece NAKİT tercih ediyoruz. Anlayışınız için teşekkür ederiz. 🙌💐',pin:'1234'};
+let cfg = Object.assign({}, defCfg, JSON.parse(localStorage.getItem('ba_cfg') || '{}'));
+let list = JSON.parse(localStorage.getItem('ba_list') || '[]');
+let custs = JSON.parse(localStorage.getItem('ba_cust') || '[]');
+let cur = new Date(), tab = 'day';
+const $ = id => document.getElementById(id);
+const dk = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 function getSlots(){
-  const s=[], [sh,sm]=cfg.start.split(':').map(Number), [eh,em]=cfg.end.split(':').map(Number);
-  let m=sh*60+sm, end=eh*60+em;
-  while(m<end){
-    const t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-    if(cfg.lStart==='Yok'||cfg.lEnd==='Yok'||t<cfg.lStart||t>=cfg.lEnd) s.push(t);
-    m+=30;
+  const s = Array.of(), sp1 = cfg.start.split(':'), sp2 = cfg.end.split(':');
+  let m = Number(sp1.at(0)) * 60 + Number(sp1.at(1)), end = Number(sp2.at(0)) * 60 + Number(sp2.at(1));
+  while(m < end){
+    const t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    if(cfg.lStart === 'Yok' || cfg.lEnd === 'Yok' || t < cfg.lStart || t >= cfg.lEnd) s.push(t);
+    m += 30;
   }
   return s;
 }
 function parseSrvs(){
-  return cfg.services.split('\n').map(l=>{const p=l.split('-');return{n:(p[0]||'').trim(),p:Number(p[1])||0}}).filter(x=>x.n);
+  return cfg.services.split('\n').map(l => {
+    const p = l.split('-');
+    return {n: (p.at(0) || '').trim(), p: Number(p.at(1)) || 0};
+  }).filter(x => x.n);
 }
 
-$('loginBtn').onclick=()=>{if($('pinIn').value===cfg.pin){$('lock').classList.add('hid');render()}else alert('Hatalı şifre!')};
-$('logoutBtn').onclick=()=>{$('pinIn').value='';$('lock').classList.remove('hid')};
-$('refBtn').onclick=render;
-$('prevD').onclick=()=>{cur.setDate(cur.getDate()-1);render()};
-$('nextD').onclick=()=>{cur.setDate(cur.getDate()+1);render()};
-$('todayPill').onclick=()=>{cur=new Date();render()};
-$('prevW').onclick=()=>{cur.setDate(cur.getDate()-7);render()};
-$('nextW').onclick=()=>{cur.setDate(cur.getDate()+7);render()};
-$('thisWeekPill').onclick=()=>{cur=new Date();render()};
+$('loginBtn').onclick = () => { if($('pinIn').value === cfg.pin){ $('lock').classList.add('hid'); render(); } else alert('Hatalı şifre!'); };
+$('logoutBtn').onclick = () => { $('pinIn').value = ''; $('lock').classList.remove('hid'); };
+$('refBtn').onclick = render;
+$('prevD').onclick = () => { cur.setDate(cur.getDate() - 1); render(); };
+$('nextD').onclick = () => { cur.setDate(cur.getDate() + 1); render(); };
+$('todayPill').onclick = () => { cur = new Date(); render(); };
+$('prevW').onclick = () => { cur.setDate(cur.getDate() - 7); render(); };
+$('nextW').onclick = () => { cur.setDate(cur.getDate() + 7); render(); };
+$('thisWeekPill').onclick = () => { cur = new Date(); render(); };
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));b.classList.add('act');
-  tab=b.dataset.t;['day','week','cash','cust','set'].forEach(id=>$('t-'+id).classList.add('hid'));
-  $('t-'+tab).classList.remove('hid');$('fabBtn').classList.toggle('hid',tab==='set'||tab==='cash');render();
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('act'));
+  b.classList.add('act');
+  tab = b.dataset.t;
+  Array.of('day','week','cash','cust','set').forEach(id => $('t-' + id).classList.add('hid'));
+  $('t-' + tab).classList.remove('hid');
+  $('fabBtn').classList.toggle('hid', tab === 'set' || tab === 'cash');
+  render();
 });
-
 function render(){
-  $('appTitle').textContent=cfg.name;$('lockTitle').textContent=cfg.name;
-  const k=dk(cur), slots=getSlots(), dayB=list.filter(x=>x.d===k), isOff=cfg.off.includes(cur.getDay());
-  $('dayLbl').textContent=cur.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
-  $('dayStatPill').textContent=isOff?'Tatil günü':`${dayB.length} randevu · ${Math.max(0,slots.length-dayB.length)} boş`;
-  if(isOff){$('slotsBox').innerHTML='<div class="off">Bugün haftalık tatil günü olarak ayarlanmış.</div>'}
-  else{$('slotsBox').innerHTML=slots.map(t=>{
-    const b=dayB.find(x=>x.t===t);
-    if(!b)return`<div class="row"><div class="tm">${t}</div><div class="slot emp" onclick="openB('${t}')">Boş</div></div>`;
-    const [hh,mm]=t.split(':').map(Number), em=hh*60+mm+30, et=String(Math.floor(em/60)).padStart(2,'0')+':'+String(em%60).padStart(2,'0');
-    return`<div class="row"><div class="tm">${t}</div><div class="slot ${b.st==='done'?'don':'bkd'}" onclick='openB("${t}",${JSON.stringify(b)})'><div style="display:flex;justify-content:space-between;font-weight:700"><span>${b.n}</span><span>${b.p} ₺ ${b.st==='done'?'✓':''}</span></div><div style="font-size:12px;opacity:.85;margin-top:3px">${t}–${et} · ${b.s} (${b.pay})</div></div></div>`;
-  }).join('')}
-
-  const st=new Date(cur);st.setDate(cur.getDate()-((cur.getDay()+6)%7));const en=new Date(st);en.setDate(st.getDate()+6);
-  $('weekLbl').textContent=`${st.getDate()} ${st.toLocaleDateString('tr-TR',{month:'short'})} – ${en.getDate()} ${en.toLocaleDateString('tr-TR',{month:'short',year:'numeric'})}`;
-  let wh='';for(let i=0;i<7;i++){
-    const d=new Date(st);d.setDate(st.getDate()+i);const wk=dk(d),wb=list.filter(x=>x.d===wk),off=cfg.off.includes(d.getDay());
-    const pct=slots.length?Math.min(100,Math.round((wb.length/slots.length)*100)):0;
-    const dName=d.toLocaleDateString('tr-TR',{weekday:'short'})+' '+d.getDate();
-    const wCash=wb.filter(x=>x.st==='done').reduce((a,b)=>a+Number(b.p),0);
-    wh+=`<div class="wrow" onclick="cur=new Date('${wk}');document.querySelector('[data-t=day]').click()"><div class="wday ${wk===k?'act':''}">${dName}</div><div style="flex:1">${off?'<span style="color:var(--mut);font-size:14px">Tatil</span>':`<div style="display:flex;justify-content:space-between;font-size:13px"><span><strong style="color:var(--blu)">${wb.length} randevu</strong> <span style="color:var(--mut)">· ${Math.max(0,slots.length-wb.length)} boş</span></span><strong style="color:#4ade80">${wCash>0?wCash+' ₺':''}</strong></div><div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>`}</div><span style="color:var(--mut);margin-left:10px">›</span></div>`;
+  $('appTitle').textContent = cfg.name; $('lockTitle').textContent = cfg.name;
+  const k = dk(cur), slots = getSlots(), dayB = list.filter(x => x.d === k), isOff = cfg.off.includes(cur.getDay());
+  $('dayLbl').textContent = cur.toLocaleDateString('tr-TR', {day:'numeric',month:'long',year:'numeric',weekday:'long'});
+  $('dayStatPill').textContent = isOff ? 'Tatil günü' : `${dayB.length} randevu · ${Math.max(0, slots.length - dayB.length)} boş`;
+  if(isOff){ $('slotsBox').innerHTML = '<div class="off">Bugün haftalık tatil günü olarak ayarlanmış.</div>'; }
+  else {
+    $('slotsBox').innerHTML = slots.map(t => {
+      const b = dayB.find(x => x.t === t);
+      if(!b) return `<div class="row"><div class="tm">${t}</div><div class="slot emp" onclick="openB('${t}')">Boş</div></div>`;
+      const sp = t.split(':'), em = Number(sp.at(0)) * 60 + Number(sp.at(1)) + 30;
+      const et = String(Math.floor(em / 60)).padStart(2, '0') + ':' + String(em % 60).padStart(2, '0');
+      return `<div class="row"><div class="tm">${t}</div><div class="slot ${b.st === 'done' ? 'don' : 'bkd'}" onclick="openBById('${b.id}')"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${b.n}</span><span>${b.p} ₺ ${b.st === 'done' ? '✓' : ''}</span></div><div style="font-size:12px;opacity:.85;margin-top:3px">${t}–${et} · ${b.s} (${b.pay})</div></div></div>`;
+    }).join('');
   }
-  $('weekBox').innerHTML=wh;
 
-  const dDone=dayB.filter(x=>x.st==='done'), mDone=list.filter(x=>x.d.startsWith(k.slice(0,7))&&x.st==='done');
-  $('dCash').textContent=dDone.reduce((a,b)=>a+Number(b.p),0).toLocaleString('tr-TR')+' ₺';
-  $('mCash').textContent=mDone.reduce((a,b)=>a+Number(b.p),0).toLocaleString('tr-TR')+' ₺';
-  $('nCash').textContent=dDone.filter(x=>x.pay==='Nakit').reduce((a,b)=>a+Number(b.p),0).toLocaleString('tr-TR')+' ₺';
-  $('kCash').textContent=dDone.filter(x=>x.pay!=='Nakit').reduce((a,b)=>a+Number(b.p),0).toLocaleString('tr-TR')+' ₺';
-  $('doneBox').innerHTML=dDone.length?dDone.map(x=>`<div class="ccard"><div><strong>${x.n}</strong><div style="font-size:12px;color:var(--mut)">${x.t} · ${x.s} (${x.pay})</div></div><strong style="color:#4ade80">+${x.p} ₺</strong></div>`).join(''):'<div class="off">Bugün tamamlanan işlem yok.</div>';
+  const st = new Date(cur); st.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
+  const en = new Date(st); en.setDate(st.getDate() + 6);
+  $('weekLbl').textContent = `${st.getDate()} ${st.toLocaleDateString('tr-TR',{month:'short'})} – ${en.getDate()} ${en.toLocaleDateString('tr-TR',{month:'short',year:'numeric'})}`;
+  let wh = '';
+  for(let i = 0; i < 7; i++){
+    const d = new Date(st); d.setDate(st.getDate() + i);
+    const wk = dk(d), wb = list.filter(x => x.d === wk), off = cfg.off.includes(d.getDay());
+    const pct = slots.length ? Math.min(100, Math.round((wb.length / slots.length) * 100)) : 0;
+    const dName = d.toLocaleDateString('tr-TR', {weekday:'short'}) + ' ' + d.getDate();
+    const wCash = wb.filter(x => x.st === 'done').reduce((a, b) => a + Number(b.p), 0);
+    wh += `<div class="wrow" onclick="goDay('${wk}')"><div class="wday ${wk === k ? 'act' : ''}">${dName}</div><div style="flex:1">${off ? '<span style="color:var(--mut);font-size:14px">Tatil</span>' : `<div style="display:flex;justify-content:space-between;font-size:13px"><span><strong style="color:var(--blu)">${wb.length} randevu</strong> <span style="color:var(--mut)">· ${Math.max(0, slots.length - wb.length)} boş</span></span><strong style="color:#4ade80">${wCash > 0 ? wCash + ' ₺' : ''}</strong></div><div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>`}</div><span style="color:var(--mut);margin-left:10px">›</span></div>`;
+  }
+  $('weekBox').innerHTML = wh;
 
-  const q=$('custSearch').value.toLowerCase();
-  $('custBox').innerHTML=custs.filter(c=>c.n.toLowerCase().includes(q)||(c.ph&&c.ph.includes(q))).map(c=>{
-    const visits=list.filter(x=>x.n.toLowerCase()===c.n.toLowerCase()).sort((a,b)=>b.d.localeCompare(a.d));
-    const last=visits.length?new Date(visits[0].d).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'}):'Yeni';
-    return`<div class="ccard" onclick="openC('${c.n}')"><div><strong style="font-size:15px">${c.n}</strong><div style="font-size:12px;color:var(--mut);margin-top:3px">${c.ph||'Telefon yok'} · Son: ${last} · ${visits.length} ziyaret</div></div><span style="color:var(--mut)">›</span></div>`;
+  const dDone = dayB.filter(x => x.st === 'done'), mDone = list.filter(x => x.d.startsWith(k.slice(0, 7)) && x.st === 'done');
+  $('dCash').textContent = dDone.reduce((a, b) => a + Number(b.p), 0).toLocaleString('tr-TR') + ' ₺';
+  $('mCash').textContent = mDone.reduce((a, b) => a + Number(b.p), 0).toLocaleString('tr-TR') + ' ₺';
+  $('nCash').textContent = dDone.filter(x => x.pay === 'Nakit').reduce((a, b) => a + Number(b.p), 0).toLocaleString('tr-TR') + ' ₺';
+  $('kCash').textContent = dDone.filter(x => x.pay !== 'Nakit').reduce((a, b) => a + Number(b.p), 0).toLocaleString('tr-TR') + ' ₺';
+  $('doneBox').innerHTML = dDone.length ? dDone.map(x => `<div class="ccard"><div><strong>${x.n}</strong><div style="font-size:12px;color:var(--mut)">${x.t} · ${x.s} (${x.pay})</div></div><strong style="color:#4ade80">+${x.p} ₺</strong></div>`).join('') : '<div class="off">Bugün tamamlanan işlem yok.</div>';
+
+  const q = $('custSearch').value.toLowerCase();
+  $('custBox').innerHTML = custs.filter(c => c.n.toLowerCase().includes(q) || (c.ph && c.ph.includes(q))).map(c => {
+    const visits = list.filter(x => x.n.toLowerCase() === c.n.toLowerCase()).sort((a, b) => b.d.localeCompare(a.d));
+    const firstV = visits.at(0);
+    const last = firstV ? new Date(firstV.d).toLocaleDateString('tr-TR', {day:'numeric',month:'short',year:'numeric'}) : 'Yeni';
+    return `<div class="ccard" onclick="openC('${c.n}')"><div><strong style="font-size:15px">${c.n}</strong><div style="font-size:12px;color:var(--mut);margin-top:3px">${c.ph || 'Telefon yok'} · Son: ${last} · ${visits.length} ziyaret</div></div><span style="color:var(--mut)">›</span></div>`;
   }).join('');
-  $('custDl').innerHTML=custs.map(c=>`<option value="${c.n}">`).join('');
+  $('custDl').innerHTML = custs.map(c => `<option value="${c.n}">`).join('');
 }
+
+function goDay(wk){ cur = new Date(wk); document.querySelector('nav button').click(); }
+function openBById(id){ const b = list.find(x => x.id === id); if(b) openB(b.t, b); }
 
 function findNextEmpty(){
-  for(let i=0;i<14;i++){
-    const d=new Date();d.setDate(d.getDate()+i);if(cfg.off.includes(d.getDay()))continue;
-    const k=dk(d), taken=list.filter(x=>x.d===k).map(x=>x.t), free=getSlots().find(t=>!taken.includes(t));
-    if(free){cur=d;render();openB(free);return;}
+  for(let i = 0; i < 14; i++){
+    const d = new Date(); d.setDate(d.getDate() + i);
+    if(cfg.off.includes(d.getDay())) continue;
+    const k = dk(d), taken = list.filter(x => x.d === k).map(x => x.t), free = getSlots().find(t => !taken.includes(t));
+    if(free){ cur = d; render(); openB(free); return; }
   }
   alert('Önümüzdeki 14 günde boş saat bulunamadı.');
 }
-$('nextEmptyPill').onclick=findNextEmpty;$('weekEmptyPill').onclick=findNextEmpty;
+$('nextEmptyPill').onclick = findNextEmpty; $('weekEmptyPill').onclick = findNextEmpty;
 
-function openB(t='09:00',b=null){
-  const slots=getSlots(), srvs=parseSrvs();
-  $('bTime').innerHTML=slots.map(s=>`<option value="${s}">${s}</option>`).join('');
-  $('bSrv').innerHTML=srvs.map(s=>`<option value="${s.n}" data-p="${s.p}">${s.n} (${s.p}₺)</option>`).join('');
-  $('bId').value=b?b.id:'';$('bTime').value=b?b.t:(slots.includes(t)?t:slots[0]);
-  $('bName').value=b?b.n:'';$('bPh').value=b?b.ph||'':'';
-  if(b){$('bSrv').value=b.s;$('bPrc').value=b.p;$('bPay').value=b.pay;$('bSt').value=b.st}
-  else{$('bPrc').value=srvs.length?srvs[0].p:850;$('bPay').value='Nakit';$('bSt').value='booked'}
-  $('delB').classList.toggle('hid',!b);$('waB').classList.toggle('hid',!b);$('bMod').classList.remove('hid');
+function openB(t = '09:00', b = null){
+  const slots = getSlots(), srvs = parseSrvs(), firstSrv = srvs.at(0);
+  $('bTime').innerHTML = slots.map(s => `<option value="${s}">${s}</option>`).join('');
+  $('bSrv').innerHTML = srvs.map(s => `<option value="${s.n}" data-p="${s.p}">${s.n} (${s.p}₺)</option>`).join('');
+  $('bId').value = b ? b.id : '';
+  $('bTime').value = b ? b.t : (slots.includes(t) ? t : slots.at(0));
+  $('bName').value = b ? b.n : ''; $('bPh').value = b ? b.ph || '' : '';
+  if(b){ $('bSrv').value = b.s; $('bPrc').value = b.p; $('bPay').value = b.pay; $('bSt').value = b.st; }
+  else { $('bPrc').value = firstSrv ? firstSrv.p : 850; $('bPay').value = 'Nakit'; $('bSt').value = 'booked'; }
+  $('delB').classList.toggle('hid', !b); $('waB').classList.toggle('hid', !b); $('bMod').classList.remove('hid');
 }
-$('bSrv').onchange=()=>{$('bPrc').value=$('bSrv').selectedOptions[0].dataset.p||0};
-$('bName').onchange=()=>{const c=custs.find(x=>x.n.toLowerCase()===$('bName').value.toLowerCase());if(c&&c.ph)$('bPh').value=c.ph};
-$('fabBtn').onclick=()=>tab==='cust'?openC():openB();
-$('clsB').onclick=()=>$('bMod').classList.add('hid');
+$('bSrv').onchange = () => { const opt = $('bSrv').selectedOptions.item(0); if(opt) $('bPrc').value = opt.dataset.p || 0; };
+$('bName').onchange = () => { const c = custs.find(x => x.n.toLowerCase() === $('bName').value.toLowerCase()); if(c && c.ph) $('bPh').value = c.ph; };
+$('fabBtn').onclick = () => tab === 'cust' ? openC() : openB();
+$('clsB').onclick = () => $('bMod').classList.add('hid');
 
-$('savB').onclick=()=>{
-  const n=$('bName').value.trim();if(!n)return alert('Müşteri adı girin');
-  const id=$('bId').value, ph=$('bPh').value.trim();
-  const obj={id:id||String(Date.now()),d:dk(cur),t:$('bTime').value,n,ph,s:$('bSrv').value,p:$('bPrc').value,pay:$('bPay').value,st:$('bSt').value};
-  list=id?list.map(x=>x.id===id?obj:x):[...list,obj];
-  const ci=custs.findIndex(c=>c.n.toLowerCase()===n.toLowerCase());
-  if(ci>-1){if(ph)custs[ci].ph=ph}else custs.push({n,ph,nt:''});
-  localStorage.setItem('ba_list',JSON.stringify(list));localStorage.setItem('ba_cust',JSON.stringify(custs));
-  $('bMod').classList.add('hid');render();
+$('savB').onclick = () => {
+  const n = $('bName').value.trim(); if(!n) return alert('Müşteri adı girin');
+  const id = $('bId').value, ph = $('bPh').value.trim();
+  const obj = {id: id || String(Date.now()), d: dk(cur), t: $('bTime').value, n, ph, s: $('bSrv').value, p: $('bPrc').value, pay: $('bPay').value, st: $('bSt').value};
+  list = id ? list.map(x => x.id === id ? obj : x) : list.concat(obj);
+  const ci = custs.findIndex(c => c.n.toLowerCase() === n.toLowerCase());
+  if(ci > -1){ if(ph) custs.at(ci).ph = ph; } else custs.push({n, ph, nt:''});
+  localStorage.setItem('ba_list', JSON.stringify(list)); localStorage.setItem('ba_cust', JSON.stringify(custs));
+  $('bMod').classList.add('hid'); render();
 };
-$('delB').onclick=()=>{if(confirm('Silinsin mi?')){list=list.filter(x=>x.id!==$('bId').value);localStorage.setItem('ba_list',JSON.stringify(list));$('bMod').classList.add('hid');render()}};
-$('waB').onclick=()=>{
-  const ph=$('bPh').value.replace(/\D/g,'');if(!ph)return alert('Müşterinin telefon numarası kayıtlı değil.');
-  const num=ph.startsWith('90')?ph:(ph.startsWith('0')?'9'+ph:'90'+ph);
-  const dTxt=cur.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
-  const msg=`Merhaba ${$('bName').value}, ${dTxt} saat ${$('bTime').value} için ${cfg.name} randevunuz oluşturulmuştur.\n\n${cfg.waNote}`;
-  window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`,'_blank');
+$('delB').onclick = () => { if(confirm('Silinsin mi?')){ list = list.filter(x => x.id !== $('bId').value); localStorage.setItem('ba_list', JSON.stringify(list)); $('bMod').classList.add('hid'); render(); } };
+$('waB').onclick = () => {
+  const ph = $('bPh').value.replace(/\D/g, ''); if(!ph) return alert('Müşterinin telefon numarası kayıtlı değil.');
+  const num = ph.startsWith('90') ? ph : (ph.startsWith('0') ? '9' + ph : '90' + ph);
+  const dTxt = cur.toLocaleDateString('tr-TR', {day:'numeric',month:'long',weekday:'long'});
+  const msg = `Merhaba ${$('bName').value}, ${dTxt} saat ${$('bTime').value} için ${cfg.name} randevunuz oluşturulmuştur.\n\n${cfg.waNote}`;
+  window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`, '_blank');
 };
 
-function openC(name=''){
-  const c=custs.find(x=>x.n===name);
-  $('cNm').value=c?c.n:'';$('cPh').value=c?c.ph||'':'';$('cNt').value=c?c.nt||'':'';$('cMod').classList.remove('hid');
+function openC(name = ''){
+  const c = custs.find(x => x.n === name);
+  $('cNm').value = c ? c.n : ''; $('cPh').value = c ? c.ph || '' : ''; $('cNt').value = c ? c.nt || '' : ''; $('cMod').classList.remove('hid');
 }
-$('clsC').onclick=()=>$('cMod').classList.add('hid');
-$('savC').onclick=()=>{
-  const n=$('cNm').value.trim();if(!n)return alert('Ad soyad girin');
-  const ci=custs.findIndex(c=>c.n.toLowerCase()===n.toLowerCase());
-  const obj={n,ph:$('cPh').value.trim(),nt:$('cNt').value.trim()};
+$('clsC').onclick = () => $('cMod').classList.add('hid');
+$('savC').onclick = () => {
+  const n = $('cNm').value.trim(); if(!n) return alert('Ad soyad girin');
+  const ci = custs.findIndex(c => c.n.toLowerCase() === n.toLowerCase());
+  const obj = {n, ph: $('cPh').value.trim(), nt: $('cNt').value.trim()};
+  if(ci > -1) custs.splice(ci, 1, obj); else custs.push(obj);
+  localStorage.setItem('ba_cust', JSON.stringify(custs)); $('cMod').classList.add('hid'); render();
+};
+$('custSearch').oninput = render;
+
+function initSettings(){
+  const hrs = Array.of();
+  for(let h = 7; h <= 23; h++) hrs.push(String(h).padStart(2, '0') + ':00', String(h).padStart(2, '0') + ':30');
+  $('sStart').innerHTML = hrs.map(h => `<option value="${h}">${h}</option>`).join('');
+  $('sEnd').innerHTML = hrs.map(h => `<option value="${h}">${h}</option>`).join('');
+  const lOpts = Array.of('Yok').concat(hrs).map(h => `<option value="${h}">${h}</option>`).join('');
+  $('lStart').innerHTML = lOpts; $('lEnd').innerHTML = lOpts;
+  $('sName').value = cfg.name; $('sStart').value = cfg.start; $('sEnd').value = cfg.end;
+  $('lStart').value = cfg.lStart; $('lEnd').value = cfg.lEnd; $('sServices').value = cfg.services;
+  $('sWaNote').value = cfg.waNote; $('sPin').value = cfg.pin;
+  const order = Array.of(1, 2, 3, 4, 5, 6, 0);
+  $('offDaysGrid').innerHTML = order.map(d => `<div class="dchk ${cfg.off.includes(d) ? 'on' : ''}" onclick="toggleOff(${d})"><span>${cfg.off.includes(d) ? '☑️' : '⬜'}</span><span>${DAYS.at(d)}</span></div>`).join('');
+}
+function toggleOff(d){
+  if(cfg.off.includes(d)) cfg.off = cfg.off.filter(x => x !== d); else cfg.off.push(d);
+  initSettings();
+}
+$('saveSetBtn').onclick = () => {
+$('saveSetBtn').onclick = () => {
+  cfg.name = $('sName').value.trim() || defCfg.name;
+  cfg.start = $('sStart').value;
+  cfg.end = $('sEnd').value;
+  cfg.lStart = $('lStart').value;
+  cfg.lEnd = $('lEnd').value;
+  cfg.services = $('sServices').value;
+  cfg.waNote = $('sWaNote').value;
+  cfg.pin = $('sPin').value.trim() || '1234';
+  localStorage.setItem('ba_cfg', JSON.stringify(cfg));
+  alert('Ayarlar kaydedildi!');
+  render();
+};
+
+$('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(Array.of(JSON.stringify({cfg, list, custs})), {type:'application/json'}));
+  a.download = `burakaslan-yedek-${dk(new Date())}.json`;
+  a.click();
+};
+
+initSettings();
 </script>
 </body>
 </html>
