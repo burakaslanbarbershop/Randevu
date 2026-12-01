@@ -3,172 +3,242 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>BURAK ASLAN BARBER SHOP</title>
   <style>
-    :root {
-      --bg: #0f1014;
-      --card: #181a20;
-      --card-2: #22252e;
-      --border: #2c303b;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --blue: #2563eb;
-      --blue-soft: #1e3a8a;
-      --green-bg: #132a1c;
-      --green-border: #1e462d;
-      --green-text: #4ade80;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+    body { background: #0f1014; color: #f3f4f6; padding-bottom: 85px; }
     .hidden { display: none !important; }
-
-    /* Lock Screen */
-    #lockScreen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
-    .lock-box { background: var(--card); border: 1px solid var(--border); padding: 32px 24px; border-radius: 20px; width: 100%; max-width: 340px; }
-    .pin-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 24px; letter-spacing: 8px; text-align: center; padding: 14px; border-radius: 12px; margin: 20px 0 14px; outline: none; }
-    .pin-input:focus { border-color: var(--blue); }
-
-    /* Header */
-    header { position: sticky; top: 0; z-index: 30; background: rgba(24,26,32,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 16px; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
-
-    /* Container & Cards */
-    main { padding: 16px; max-width: 600px; margin: 0 auto; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-
-    /* Date Bar */
-    .date-bar { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 8px; margin-bottom: 12px; }
-    .date-btn { width: 40px; height: 40px; border-radius: 10px; border: none; background: var(--card-2); color: #fff; font-size: 18px; font-weight: bold; cursor: pointer; }
-    .date-label { font-size: 14px; font-weight: 600; }
-
-    /* Badges */
-    .badges { display: flex; gap: 8px; margin-bottom: 16px; }
-    .btn-pill { background: var(--blue); color: #fff; border: none; padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .stat-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 99px; font-size: 12px; }
-
-    /* Slots */
-    .slot-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .slot-time { width: 44px; font-size: 12px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
-    .slot-card { flex: 1; padding: 14px 16px; border-radius: 14px; cursor: pointer; transition: transform 0.1s; }
-    .slot-card:active { transform: scale(0.98); }
-    .slot-empty { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green-text); font-size: 14px; font-weight: 500; }
-    .slot-booked { background: var(--blue-soft); border: 1px solid var(--blue); color: #fff; }
-    .slot-done { background: var(--card-2); border: 1px solid var(--border); color: var(--muted); }
-    .slot-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
-    .slot-sub { font-size: 12px; opacity: 0.85; margin-top: 4px; }
-
-    /* Stats Grid */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .stat-title { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 22px; font-weight: 700; margin: 6px 0 4px; }
-    .text-green { color: var(--green-text); }
-    .text-blue { color: #60a5fa; }
-
-    /* Forms & Inputs */
-    input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; margin-top: 6px; margin-bottom: 12px; outline: none; }
-    input:focus, select:focus { border-color: var(--blue); }
-    label { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .btn-primary { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .btn-danger { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.4); padding: 14px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; }
-
-    /* Floating Button & Bottom Nav */
-    .fab { position: fixed; right: 20px; bottom: 82px; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; border: none; font-size: 28px; box-shadow: 0 6px 20px rgba(37,99,235,0.4); cursor: pointer; z-index: 25; }
-    nav { position: fixed; bottom: 0; inset-x: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 30; }
-    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer; }
-    .nav-item.active { color: #60a5fa; }
-    .nav-icon { font-size: 18px; }
-
-    /* Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); width: 100%; max-width: 460px; border-radius: 20px; padding: 20px; max-height: 90vh; overflow-y: auto; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .close-btn { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+    #lock { position: fixed; inset: 0; background: #0f1014; z-index: 99; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .box { background: #181a20; border: 1px solid #2c303b; padding: 28px 20px; border-radius: 18px; width: 100%; max-width: 340px; text-align: center; }
+    input, select, textarea { width: 100%; background: #0f1014; border: 1px solid #2c303b; color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; margin: 6px 0 12px; }
+    .btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    header { position: sticky; top: 0; background: #181a20; border-bottom: 1px solid #2c303b; padding: 15px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+    main { padding: 15px; max-width: 550px; margin: 0 auto; }
+    .card { background: #181a20; border: 1px solid #2c303b; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .date-bar { display: flex; justify-content: space-between; align-items: center; background: #181a20; border: 1px solid #2c303b; border-radius: 12px; padding: 8px; margin-bottom: 12px; }
+    .d-btn { width: 38px; height: 38px; border-radius: 8px; border: none; background: #22252e; color: #fff; font-size: 18px; font-weight: bold; }
+    .row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .tm { width: 42px; font-size: 12px; color: #9ca3af; font-weight: 600; }
+    .slot { flex: 1; padding: 13px; border-radius: 12px; font-size: 14px; cursor: pointer; }
+    .empty { background: #132a1c; border: 1px solid #1e462d; color: #4ade80; }
+    .booked { background: #1e3a8a; border: 1px solid #2563eb; color: #fff; }
+    .done { background: #22252e; border: 1px solid #374151; color: #9ca3af; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fab { position: fixed; right: 18px; bottom: 80px; width: 54px; height: 54px; border-radius: 50%; background: #2563eb; color: #fff; border: none; font-size: 28px; box-shadow: 0 4px 15px rgba(37,99,235,0.4); }
+    nav { position: fixed; bottom: 0; inset-x: 0; background: #181a20; border-top: 1px solid #2c303b; display: flex; justify-content: space-around; padding: 10px 0 14px; }
+    nav button { background: none; border: none; color: #9ca3af; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    nav button.act { color: #60a5fa; font-weight: 600; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+    .m-box { background: #181a20; border: 1px solid #2c303b; width: 100%; max-width: 450px; border-radius: 18px; padding: 18px; }
   </style>
 </head>
 <body>
 
-  <!-- KİLİT EKRANI -->
-  <div id="lockScreen">
-    <div class="lock-box">
-      <h2 style="font-size:17px; letter-spacing:0.5px;">BURAK ASLAN BARBER SHOP</h2>
-      <p style="font-size:13px; color:var(--muted); margin-top:6px;">Yönetim Paneline Giriş</p>
-      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" />
-      <button class="btn-primary" onclick="checkPin()">Giriş Yap</button>
-      <p style="font-size:11px; color:var(--muted); margin-top:14px;">Varsayılan Şifre: 1234</p>
+<div id="lock">
+  <div class="box">
+    <h3 style="margin-bottom:6px;">BURAK ASLAN BARBER SHOP</h3>
+    <p style="font-size:13px; color:#9ca3af; margin-bottom:14px;">Yönetim Paneli</p>
+    <input id="pinIn" type="password" inputmode="numeric" placeholder="Şifre (1234)" style="text-align:center; font-size:20px; letter-spacing:4px;" />
+    <button class="btn" id="loginBtn">Giriş Yap</button>
+  </div>
+</div>
+
+<header>
+  <strong style="font-size:14px;">BURAK ASLAN BARBER SHOP</strong>
+  <span id="topStat" style="font-size:12px; color:#60a5fa;">0 Randevu</span>
+</header>
+
+<main id="t-day">
+  <div class="date-bar">
+    <button class="d-btn" id="prevD">‹</button>
+    <span id="dLabel" style="font-size:14px; font-weight:600;"></span>
+    <button class="d-btn" id="nextD">›</button>
+  </div>
+  <div id="slots"></div>
+</main>
+
+<main id="t-cash" class="hidden">
+  <div class="grid2">
+    <div class="card"><div style="font-size:12px; color:#9ca3af;">Günlük Ciro</div><div id="dCash" style="font-size:22px; font-weight:700; color:#4ade80; margin-top:4px;">0 ₺</div></div>
+    <div class="card"><div style="font-size:12px; color:#9ca3af;">Aylık Ciro</div><div id="mCash" style="font-size:22px; font-weight:700; color:#60a5fa; margin-top:4px;">0 ₺</div></div>
+  </div>
+  <div class="card" style="font-size:14px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span style="color:#9ca3af;">Nakit:</span><strong id="nCash">0 ₺</strong></div>
+    <div style="display:flex; justify-content:space-between;"><span style="color:#9ca3af;">Kart / IBAN:</span><strong id="kCash">0 ₺</strong></div>
+  </div>
+  <div id="doneList"></div>
+</main>
+
+<main id="t-cust" class="hidden">
+  <button class="btn" style="margin-bottom:12px;" id="newCustBtn">+ Yeni Müşteri Ekle</button>
+  <input id="sCust" placeholder="Müşteri ara..." />
+  <div id="cList"></div>
+</main>
+
+<main id="t-set" class="hidden">
+  <div class="card">
+    <label style="font-size:13px; color:#9ca3af;">Yeni Şifre Belirle</label>
+    <input id="nPin" type="password" inputmode="numeric" placeholder="Yeni 4 haneli şifre" />
+    <button class="btn" id="savePinBtn">Şifreyi Kaydet</button>
+  </div>
+</main>
+
+<button class="fab" id="fabBtn">+</button>
+
+<nav>
+  <button class="act" data-t="day">📅<span>Gün</span></button>
+  <button data-t="cash">💰<span>Ciro</span></button>
+  <button data-t="cust">👥<span>Müşteriler</span></button>
+  <button data-t="set">⚙️<span>Ayarlar</span></button>
+</nav>
+
+<div id="bModal" class="modal hidden">
+  <div class="m-box">
+    <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+      <strong id="mTitle">Randevu</strong>
+      <button id="closeB" style="background:none; border:none; color:#9ca3af; font-size:22px;">&times;</button>
+    </div>
+    <input type="hidden" id="bId" />
+    <select id="bTime"></select>
+    <input id="bName" placeholder="Müşteri Adı Soyadı" />
+    <input id="bPhone" type="tel" placeholder="Telefon (İsteğe bağlı)" />
+    <div class="grid2">
+      <select id="bServ">
+        <option value="Saç Kesimi" data-p="850">Saç (850₺)</option>
+        <option value="Sakal Kesimi" data-p="500">Sakal (500₺)</option>
+        <option value="Saç & Sakal" data-p="1350">Saç+Sakal (1350₺)</option>
+        <option value="Renklendirme" data-p="5000">Boya (5000₺)</option>
+        <option value="Çocuk Kesimi" data-p="600">Çocuk (600₺)</option>
+      </select>
+      <input id="bPrice" type="number" value="850" />
+    </div>
+    <div class="grid2">
+      <select id="bPay"><option value="Nakit">Nakit</option><option value="Kart">Kart / IBAN</option></select>
+      <select id="bStat"><option value="booked">Bekliyor</option><option value="done">Tamamlandı ✓</option></select>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button id="delB" class="btn hidden" style="background:#dc2626; width:35%;">Sil</button>
+      <button id="saveB" class="btn">Kaydet</button>
     </div>
   </div>
+</div>
 
-  <!-- ÜST BAŞLIK -->
-  <header>
-    <h1>BURAK ASLAN BARBER SHOP</h1>
-    <button onclick="renderAll()" style="background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer;">↻</button>
-  </header>
-
-  <!-- 1. GÜN / RANDEVULAR -->
-  <main id="tab-day">
-    <div class="date-bar">
-      <button class="date-btn" onclick="changeDate(-1)">‹</button>
-      <span id="dateLabel" class="date-label"></span>
-      <button class="date-btn" onclick="changeDate(1)">›</button>
+<div id="cModal" class="modal hidden">
+  <div class="m-box">
+    <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+      <strong>Yeni Müşteri</strong>
+      <button id="closeC" style="background:none; border:none; color:#9ca3af; font-size:22px;">&times;</button>
     </div>
+    <input id="cName" placeholder="Ad Soyad" />
+    <input id="cPhone" type="tel" placeholder="Telefon" />
+    <input id="cNote" placeholder="Not (Saç modeli vb.)" />
+    <button id="saveC" class="btn">Kaydet</button>
+  </div>
+</div>
 
-    <div class="badges">
-      <button class="btn-pill" onclick="jumpToEmpty()">En yakın boş saat</button>
-      <span id="statsPill" class="stat-pill">0 randevu · 0 boş</span>
-    </div>
+<script>
+const SLOTS = [];
+for(let h=9; h<=21; h++){ SLOTS.push((h<10?'0':'')+h+':00', (h<10?'0':'')+h+':30'); }
+let dt = new Date();
+let list = JSON.parse(localStorage.getItem('b_list')||'[]');
+let custs = JSON.parse(localStorage.getItem('b_cust')||'[]');
+let pin = localStorage.getItem('b_pin')||'1234';
 
-    <div id="slotsList"></div>
-  </main>
+const $ = id => document.getElementById(id);
+const dKey = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
-  <!-- 2. CİRO / KASA -->
-  <main id="tab-cash" class="hidden">
-    <h2 style="font-size:18px; margin-bottom:14px;">Gün Sonu & Ay Sonu Ciro</h2>
-    <div class="grid-2">
-      <div class="card" style="margin:0;">
-        <div class="stat-title">Seçili Gün Cirosu</div>
-        <div id="dayCash" class="stat-val text-green">0 ₺</div>
-        <div id="dayDoneCount" class="stat-title">0 işlem</div>
-      </div>
-      <div class="card" style="margin:0;">
-        <div class="stat-title">Bu Ay Toplam Ciro</div>
-        <div id="monthCash" class="stat-val text-blue">0 ₺</div>
-        <div id="monthDoneCount" class="stat-title">0 işlem</div>
-      </div>
-    </div>
+$('loginBtn').onclick = () => {
+  if($('pinIn').value === pin){ $('lock').classList.add('hidden'); draw(); }
+  else alert('Hatalı şifre! Varsayılan: 1234');
+};
+$('savePinBtn').onclick = () => {
+  if($('nPin').value.length < 4) return alert('En az 4 hane girin');
+  pin = $('nPin').value; localStorage.setItem('b_pin', pin); $('nPin').value=''; alert('Şifre değişti!');
+};
+$('prevD').onclick = () => { dt.setDate(dt.getDate()-1); draw(); };
+$('nextD').onclick = () => { dt.setDate(dt.getDate()+1); draw(); };
 
-    <div class="card">
-      <div style="font-size:13px; font-weight:600; margin-bottom:10px;">Günlük Ödeme Dağılımı</div>
-      <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;">
-        <span style="color:var(--muted);">Nakit:</span>
-        <strong id="cashOnly">0 ₺</strong>
-      </div>
-      <div style="display:flex; justify-content:space-between; font-size:14px;">
-        <span style="color:var(--muted);">Kart / IBAN:</span>
-        <strong id="cardOnly">0 ₺</strong>
-      </div>
-    </div>
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('act'));
+    btn.classList.add('act');
+    ['day','cash','cust','set'].forEach(t => $('t-'+t).classList.add('hidden'));
+    $('t-'+btn.dataset.t).classList.remove('hidden');
+    draw();
+  };
+});
 
-    <div style="font-size:14px; font-weight:600; margin:16px 0 10px;">Günün Tamamlanan İşlemleri</div>
-    <div id="completedItems"></div>
-  </main>
+function draw(){
+  const k = dKey(dt);
+  $('dLabel').textContent = dt.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'});
+  const dayB = list.filter(x=>x.d===k);
+  $('topStat').textContent = dayB.length + ' Randevu';
+  $('slots').innerHTML = '';
+  SLOTS.forEach(t => {
+    const b = dayB.find(x=>x.t===t);
+    const r = document.createElement('div'); r.className='row';
+    r.innerHTML = `<div class="tm">${t}</div>`;
+    const c = document.createElement('div');
+    if(b){
+      c.className = 'slot ' + (b.st==='done'?'done':'booked');
+      c.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:600;"><span>${b.n}</span><span>${b.p}₺ ${b.st==='done'?'✓':''}</span></div><div style="font-size:12px;opacity:.8;margin-top:3px;">${b.s} · ${b.pay}</div>`;
+      c.onclick = () => openB(t, b);
+    } else {
+      c.className = 'slot empty'; c.textContent = 'Boş';
+      c.onclick = () => openB(t);
+    }
+    r.appendChild(c); $('slots').appendChild(r);
+  });
 
-  <!-- 3. MÜŞTERİLER -->
-  <main id="tab-customers" class="hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="font-size:18px;">Müşteri Kayıtları</h2>
-      <button class="btn-pill" onclick="openCustomerModal()">+ Yeni Müşteri</button>
-    </div>
-    <input id="searchCust" oninput="renderCustomers()" type="text" placeholder="İsim veya telefon ara..." />
-    <div id="custList"></div>
-  </main>
+  const dDone = dayB.filter(x=>x.st==='done');
+  const mDone = list.filter(x=>x.d.startsWith(k.slice(0,7)) && x.st==='done');
+  $('dCash').textContent = dDone.reduce((a,b)=>a+Number(b.p),0) + ' ₺';
+  $('mCash').textContent = mDone.reduce((a,b)=>a+Number(b.p),0) + ' ₺';
+  $('nCash').textContent = dDone.filter(x=>x.pay==='Nakit').reduce((a,b)=>a+Number(b.p),0) + ' ₺';
+  $('kCash').textContent = dDone.filter(x=>x.pay!=='Nakit').reduce((a,b)=>a+Number(b.p),0) + ' ₺';
+  $('doneList').innerHTML = dDone.map(x=>`<div class="card" style="display:flex;justify-content:space-between;"><span>${x.n} (${x.s})</span><strong style="color:#4ade80;">+${x.p}₺</strong></div>`).join('');
 
-  <!-- 4. AYARLAR -->
-  <main id="tab-settings" class="hidden">
-    <h2 style="font-size:18px; margin-bottom:14px;">Ayarlar & Yedek</h2>
-    <div class="card">
-      <label>Giriş Şifresini Değiştir (4-6 Hane)</label>
-      <div style="display:flex; gap:8px; margin-top:6px;">
-        <input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="Yeni şifre" style="margin:0;" />
+  const q = $('sCust').value.toLowerCase();
+  $('cList').innerHTML = custs.filter(c=>c.n.toLowerCase().includes(q)).map(c=>`<div class="card"><strong>${c.n}</strong><div style="font-size:12px;color:#9ca3af;">${c.ph||''} ${c.nt?'· '+c.nt:''}</div></div>`).join('');
+}
+
+function openB(t='09:00', b=null){
+  $('bTime').innerHTML = SLOTS.map(s=>`<option value="${s}">${s}</option>`).join('');
+  if(b){
+    $('bId').value=b.id; $('bTime').value=b.t; $('bName').value=b.n; $('bPhone').value=b.ph||'';
+    $('bServ').value=b.s; $('bPrice').value=b.p; $('bPay').value=b.pay; $('bStat').value=b.st;
+    $('delB').classList.remove('hidden');
+  } else {
+    $('bId').value=''; $('bTime').value=t; $('bName').value=''; $('bPhone').value='';
+    $('bServ').value='Saç Kesimi'; $('bPrice').value=850; $('bPay').value='Nakit'; $('bStat').value='booked';
+    $('delB').classList.add('hidden');
+  }
+  $('bModal').classList.remove('hidden');
+}
+
+$('fabBtn').onclick = () => openB();
+$('closeB').onclick = () => $('bModal').classList.add('hidden');
+$('bServ').onchange = () => { const p = $('bServ').selectedOptions[0].dataset.p; if(p) $('bPrice').value=p; };
+$('saveB').onclick = () => {
+  const n = $('bName').value.trim(); if(!n) return alert('İsim girin');
+  const id = $('bId').value;
+  const obj = { id: id||String(Date.now()), d: dKey(dt), t: $('bTime').value, n, ph: $('bPhone').value, s: $('bServ').value, p: $('bPrice').value, pay: $('bPay').value, st: $('bStat').value };
+  list = id ? list.map(x=>x.id===id?obj:x) : [...list, obj];
+  if(!custs.some(c=>c.n.toLowerCase()===n.toLowerCase())){ custs.push({n, ph:$('bPhone').value, nt:''}); localStorage.setItem('b_cust', JSON.stringify(custs)); }
+  localStorage.setItem('b_list', JSON.stringify(list));
+  $('bModal').classList.add('hidden'); draw();
+};
+$('delB').onclick = () => { list = list.filter(x=>x.id!==$('bId').value); localStorage.setItem('b_list', JSON.stringify(list)); $('bModal').classList.add('hidden'); draw(); };
+
+$('newCustBtn').onclick = () => $('cModal').classList.remove('hidden');
+$('closeC').onclick = () => $('cModal').classList.add('hidden');
+$('saveC').onclick = () => {
+  const n = $('cName').value.trim(); if(!n) return;
+  custs.push({n, ph:$('cPhone').value, nt:$('cNote').value});
+  localStorage.setItem('b_cust', JSON.stringify(custs));
+  $('cModal').classList.add('hidden'); draw();
+};
+$('sCust').oninput = draw;
+</script>
+</body>
+</html>
