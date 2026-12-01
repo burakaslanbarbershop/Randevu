@@ -134,7 +134,7 @@ m+=30;
 return s;
 }
 function parseSrvs(){
-return cfg.services.split('\n').map(l=>{const p=l.split('-');return{n:p[0].trim(),p:Number(p[1])||0}}).filter(x=>x.n);
+return cfg.services.split('\n').map(l=>{const p=l.split('-');return{n:(p[0]||'').trim(),p:Number(p[1])||0}}).filter(x=>x.n);
 }
 $('loginBtn').onclick=()=>{if($('pinIn').value===cfg.pin){$('lock').classList.add('hid');render()}else alert('Hatalı şifre!')};
 $('logoutBtn').onclick=()=>{$('pinIn').value='';$('lock').classList.remove('hid')};
@@ -181,7 +181,7 @@ $('doneBox').innerHTML=dDone.length?dDone.map(x=><div class="ccard"><div><strong
 const q=$('custSearch').value.toLowerCase();
 $('custBox').innerHTML=custs.filter(c=>c.n.toLowerCase().includes(q)||(c.ph&&c.ph.includes(q))).map(c=>{
 const visits=list.filter(x=>x.n.toLowerCase()===c.n.toLowerCase()).sort((a,b)=>b.d.localeCompare(a.d));
-const last=visits[0]?new Date(visits[0].d).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'}):'Yeni';
+const last=visits.length?new Date(visits[0].d).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'}):'Yeni';
 return<div class="ccard" onclick="openC('${c.n}')"><div><strong style="font-size:15px">${c.n}</strong><div style="font-size:12px;color:var(--mut);margin-top:3px">${c.ph||'Telefon yok'} · Son: ${last} · ${visits.length} ziyaret</div></div><span style="color:var(--mut)">›</span></div>;
 }).join('');
 $('custDl').innerHTML=custs.map(c=><option value="${c.n}">).join('');
@@ -202,7 +202,7 @@ $('bSrv').innerHTML=srvs.map(s=><option value="${s.n}" data-p="${s.p}">${s.n} ($
 $('bId').value=b?b.id:'';$('bTime').value=b?b.t:(slots.includes(t)?t:slots[0]);
 $('bName').value=b?b.n:'';$('bPh').value=b?b.ph||'':'';
 if(b){$('bSrv').value=b.s;$('bPrc').value=b.p;$('bPay').value=b.pay;$('bSt').value=b.st}
-else{$('bPrc').value=srvs[0]?srvs[0].p:850;$('bPay').value='Nakit';$('bSt').value='booked'}
+else{$('bPrc').value=srvs.length?srvs[0].p:850;$('bPay').value='Nakit';$('bSt').value='booked'}
 $('delB').classList.toggle('hid',!b);$('waB').classList.toggle('hid',!b);$('bMod').classList.remove('hid');
 }
 $('bSrv').onchange=()=>{$('bPrc').value=$('bSrv').selectedOptions[0].dataset.p||0};
@@ -268,8 +268,3 @@ a.download=burakaslan-yedek-${dk(new Date())}.json;a.click();
 };
 initSettings();
 
-
-
-<FollowUp>
-Çeviriyi kapatıp bu kodu yapıştırdıktan sonra **`burakaslanbarbershop.github.io/Randevu`** adresinde uygulama sorunsuz açıldı mı?
-</FollowUp>
