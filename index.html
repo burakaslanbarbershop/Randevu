@@ -5,182 +5,170 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>BURAK ASLAN BARBER SHOP - Yönetim</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>BURAK ASLAN BARBER SHOP</title>
   <style>
-    body { background-color: #121316; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    .slot-empty { background-color: #16301d; border: 1px solid #1f4429; color: #86efac; }
-    .slot-booked { background-color: #1e3a8a; border: 1px solid #2563eb; color: #ffffff; }
-    .slot-completed { background-color: #1f2937; border: 1px solid #374151; color: #9ca3af; }
-    .bottom-nav { background-color: #18191d; border-top: 1px solid #272930; }
+    :root {
+      --bg: #0f1014;
+      --card: #181a20;
+      --card-2: #22252e;
+      --border: #2c303b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --blue: #2563eb;
+      --blue-soft: #1e3a8a;
+      --green-bg: #132a1c;
+      --green-border: #1e462d;
+      --green-text: #4ade80;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    .hidden { display: none !important; }
+
+    /* Lock Screen */
+    #lockScreen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    .lock-box { background: var(--card); border: 1px solid var(--border); padding: 32px 24px; border-radius: 20px; width: 100%; max-width: 340px; }
+    .pin-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 24px; letter-spacing: 8px; text-align: center; padding: 14px; border-radius: 12px; margin: 20px 0 14px; outline: none; }
+    .pin-input:focus { border-color: var(--blue); }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 30; background: rgba(24,26,32,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+
+    /* Container & Cards */
+    main { padding: 16px; max-width: 600px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+
+    /* Date Bar */
+    .date-bar { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 8px; margin-bottom: 12px; }
+    .date-btn { width: 40px; height: 40px; border-radius: 10px; border: none; background: var(--card-2); color: #fff; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .date-label { font-size: 14px; font-weight: 600; }
+
+    /* Badges */
+    .badges { display: flex; gap: 8px; margin-bottom: 16px; }
+    .btn-pill { background: var(--blue); color: #fff; border: none; padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .stat-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 99px; font-size: 12px; }
+
+    /* Slots */
+    .slot-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .slot-time { width: 44px; font-size: 12px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .slot-card { flex: 1; padding: 14px 16px; border-radius: 14px; cursor: pointer; transition: transform 0.1s; }
+    .slot-card:active { transform: scale(0.98); }
+    .slot-empty { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green-text); font-size: 14px; font-weight: 500; }
+    .slot-booked { background: var(--blue-soft); border: 1px solid var(--blue); color: #fff; }
+    .slot-done { background: var(--card-2); border: 1px solid var(--border); color: var(--muted); }
+    .slot-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+    .slot-sub { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+    /* Stats Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .stat-title { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 22px; font-weight: 700; margin: 6px 0 4px; }
+    .text-green { color: var(--green-text); }
+    .text-blue { color: #60a5fa; }
+
+    /* Forms & Inputs */
+    input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; margin-top: 6px; margin-bottom: 12px; outline: none; }
+    input:focus, select:focus { border-color: var(--blue); }
+    label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .btn-primary { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-danger { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.4); padding: 14px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+
+    /* Floating Button & Bottom Nav */
+    .fab { position: fixed; right: 20px; bottom: 82px; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; border: none; font-size: 28px; box-shadow: 0 6px 20px rgba(37,99,235,0.4); cursor: pointer; z-index: 25; }
+    nav { position: fixed; bottom: 0; inset-x: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 30; }
+    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer; }
+    .nav-item.active { color: #60a5fa; }
+    .nav-icon { font-size: 18px; }
+
+    /* Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); width: 100%; max-width: 460px; border-radius: 20px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
   </style>
 </head>
-<body class="pb-24 select-none">
+<body>
 
-  <!-- Kilit Ekranı (Sadece Sizin Girişiniz İçin) -->
-  <div id="lockScreen" class="fixed inset-0 bg-[#121316] z-50 flex flex-col items-center justify-center p-6">
-    <h1 class="text-xl font-bold tracking-wider mb-2">BURAK ASLAN BARBER SHOP</h1>
-    <p class="text-sm text-gray-400 mb-6">Yönetim Paneline Giriş</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Şifrenizi Girin"
-      class="w-full max-w-xs bg-[#1e2025] border border-gray-700 rounded-xl px-4 py-3 text-center text-xl tracking-widest mb-4 focus:outline-none focus:border-blue-500" />
-    <button onclick="checkPin()" class="w-full max-w-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">
-      Giriş Yap
-    </button>
-    <p id="pinHint" class="text-xs text-gray-500 mt-4">İlk giriş şifresi: 1234 (Ayarlar'dan değiştirebilirsiniz)</p>
+  <!-- KİLİT EKRANI -->
+  <div id="lockScreen">
+    <div class="lock-box">
+      <h2 style="font-size:17px; letter-spacing:0.5px;">BURAK ASLAN BARBER SHOP</h2>
+      <p style="font-size:13px; color:var(--muted); margin-top:6px;">Yönetim Paneline Giriş</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" />
+      <button class="btn-primary" onclick="checkPin()">Giriş Yap</button>
+      <p style="font-size:11px; color:var(--muted); margin-top:14px;">Varsayılan Şifre: 1234</p>
+    </div>
   </div>
 
-  <!-- Üst Başlık -->
-  <header class="sticky top-0 z-30 bg-[#18191d] border-b border-[#272930] px-4 py-3.5 flex justify-between items-center">
-    <h1 class="font-bold text-base tracking-wide">BURAK ASLAN BARBER SHOP</h1>
-    <button onclick="renderAll()" class="text-gray-400 hover:text-white p-1" title="Yenile">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-    </button>
+  <!-- ÜST BAŞLIK -->
+  <header>
+    <h1>BURAK ASLAN BARBER SHOP</h1>
+    <button onclick="renderAll()" style="background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer;">↻</button>
   </header>
 
-  <!-- SEKME 1: GÜN (RANDEVULAR) -->
-  <main id="tab-day" class="p-4 space-y-4">
-    <!-- Tarih Seçici -->
-    <div class="bg-[#1c1e24] rounded-xl p-2 flex items-center justify-between border border-[#2a2d35]">
-      <button onclick="changeDate(-1)" class="w-10 h-10 rounded-lg bg-[#262932] flex items-center justify-center text-lg font-bold">&lt;</button>
-      <span id="currentDateLabel" class="font-semibold text-sm"></span>
-      <button onclick="changeDate(1)" class="w-10 h-10 rounded-lg bg-[#262932] flex items-center justify-center text-lg font-bold">&gt;</button>
+  <!-- 1. GÜN / RANDEVULAR -->
+  <main id="tab-day">
+    <div class="date-bar">
+      <button class="date-btn" onclick="changeDate(-1)">‹</button>
+      <span id="dateLabel" class="date-label"></span>
+      <button class="date-btn" onclick="changeDate(1)">›</button>
     </div>
 
-    <!-- Özet Rozetleri -->
-    <div class="flex gap-2">
-      <button onclick="jumpToNextEmpty()" class="bg-blue-600 text-white text-xs font-semibold px-4 py-2 rounded-full">
-        En yakın boş saat
-      </button>
-      <div id="dayStatsBadge" class="bg-[#1c1e24] border border-[#2a2d35] text-gray-300 text-xs px-4 py-2 rounded-full">
-        0 randevu · 0 boş
-      </div>
+    <div class="badges">
+      <button class="btn-pill" onclick="jumpToEmpty()">En yakın boş saat</button>
+      <span id="statsPill" class="stat-pill">0 randevu · 0 boş</span>
     </div>
 
-    <!-- Saat Slotları -->
-    <div id="slotsContainer" class="space-y-2.5"></div>
+    <div id="slotsList"></div>
   </main>
 
-  <!-- SEKME 2: KASA / CİRO -->
-  <main id="tab-cash" class="p-4 space-y-4 hidden">
-    <h2 class="text-lg font-bold">Ciro & İş Takibi</h2>
-    
-    <div class="grid grid-cols-2 gap-3">
-      <div class="bg-[#1c1e24] border border-[#2a2d35] p-4 rounded-xl">
-        <p class="text-xs text-gray-400">Seçili Gün Cirosu</p>
-        <p id="dailyRevenue" class="text-2xl font-bold text-green-400 mt-1">0 ₺</p>
-        <p id="dailyCount" class="text-xs text-gray-500 mt-1">0 işlem tamamlandı</p>
+  <!-- 2. CİRO / KASA -->
+  <main id="tab-cash" class="hidden">
+    <h2 style="font-size:18px; margin-bottom:14px;">Gün Sonu & Ay Sonu Ciro</h2>
+    <div class="grid-2">
+      <div class="card" style="margin:0;">
+        <div class="stat-title">Seçili Gün Cirosu</div>
+        <div id="dayCash" class="stat-val text-green">0 ₺</div>
+        <div id="dayDoneCount" class="stat-title">0 işlem</div>
       </div>
-      <div class="bg-[#1c1e24] border border-[#2a2d35] p-4 rounded-xl">
-        <p class="text-xs text-gray-400">Bu Ay Toplam Ciro</p>
-        <p id="monthlyRevenue" class="text-2xl font-bold text-blue-400 mt-1">0 ₺</p>
-        <p id="monthlyCount" class="text-xs text-gray-500 mt-1">0 aylık işlem</p>
-      </div>
-    </div>
-
-    <div class="bg-[#1c1e24] border border-[#2a2d35] p-4 rounded-xl space-y-2">
-      <h3 class="text-sm font-semibold text-gray-300">Günlük Ödeme Dağılımı</h3>
-      <div class="flex justify-between text-sm">
-        <span class="text-gray-400">Nakit:</span>
-        <span id="cashTotal" class="font-semibold">0 ₺</span>
-      </div>
-      <div class="flex justify-between text-sm">
-        <span class="text-gray-400">Kart / IBAN:</span>
-        <span id="cardTotal" class="font-semibold">0 ₺</span>
+      <div class="card" style="margin:0;">
+        <div class="stat-title">Bu Ay Toplam Ciro</div>
+        <div id="monthCash" class="stat-val text-blue">0 ₺</div>
+        <div id="monthDoneCount" class="stat-title">0 işlem</div>
       </div>
     </div>
 
-    <div class="space-y-2">
-      <h3 class="text-sm font-semibold text-gray-300">Günün Tamamlanan İşlemleri</h3>
-      <div id="completedList" class="space-y-2"></div>
+    <div class="card">
+      <div style="font-size:13px; font-weight:600; margin-bottom:10px;">Günlük Ödeme Dağılımı</div>
+      <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;">
+        <span style="color:var(--muted);">Nakit:</span>
+        <strong id="cashOnly">0 ₺</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:14px;">
+        <span style="color:var(--muted);">Kart / IBAN:</span>
+        <strong id="cardOnly">0 ₺</strong>
+      </div>
     </div>
+
+    <div style="font-size:14px; font-weight:600; margin:16px 0 10px;">Günün Tamamlanan İşlemleri</div>
+    <div id="completedItems"></div>
   </main>
 
-  <!-- SEKME 3: MÜŞTERİLER -->
-  <main id="tab-customers" class="p-4 space-y-4 hidden">
-    <div class="flex justify-between items-center">
-      <h2 class="text-lg font-bold">Müşteri Rehberi</h2>
-      <button onclick="openCustomerModal()" class="bg-blue-600 text-xs font-semibold px-3 py-2 rounded-lg">+ Yeni Müşteri</button>
+  <!-- 3. MÜŞTERİLER -->
+  <main id="tab-customers" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="font-size:18px;">Müşteri Kayıtları</h2>
+      <button class="btn-pill" onclick="openCustomerModal()">+ Yeni Müşteri</button>
     </div>
-    <input id="customerSearch" oninput="renderCustomers()" type="text" placeholder="İsim veya telefon ara..."
-      class="w-full bg-[#1c1e24] border border-[#2a2d35] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
-    <div id="customersList" class="space-y-2"></div>
+    <input id="searchCust" oninput="renderCustomers()" type="text" placeholder="İsim veya telefon ara..." />
+    <div id="custList"></div>
   </main>
 
-  <!-- SEKME 4: AYARLAR & YEDEKLEME -->
-  <main id="tab-settings" class="p-4 space-y-4 hidden">
-    <h2 class="text-lg font-bold">Ayarlar & Veri Yönetimi</h2>
-    
-    <div class="bg-[#1c1e24] border border-[#2a2d35] p-4 rounded-xl space-y-3">
-      <h3 class="text-sm font-semibold">Giriş Şifresi Değiştir</h3>
-      <div class="flex gap-2">
-        <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Yeni 4-6 haneli şifre"
-          class="flex-1 bg-[#121316] border border-gray-700 rounded-lg px-3 py-2 text-sm" />
-        <button onclick="updatePin()" class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold">Kaydet</button>
-      </div>
-    </div>
-
-    <div class="bg-[#1c1e24] border border-[#2a2d35] p-4 rounded-xl space-y-3">
-      <h3 class="text-sm font-semibold">Veri Yedekleme (JSON)</h3>
-      <p class="text-xs text-gray-400">Tüm randevu, müşteri ve ciro verilerinizi cihazınıza yedekleyebilir veya başka cihaza aktarabilirsiniz.</p>
-      <div class="flex gap-2">
-        <button onclick="exportData()" class="flex-1 bg-green-700 py-2.5 rounded-lg text-xs font-semibold">Yedeği İndir</button>
-        <label class="flex-1 bg-gray-700 py-2.5 rounded-lg text-xs font-semibold text-center cursor-pointer">
-          Yedek Yükle
-          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
-        </label>
-      </div>
-    </div>
-  </main>
-
-  <!-- Hızlı Randevu Ekleme Butonu -->
-  <button onclick="openBookingModal('')" class="fixed right-5 bottom-20 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg flex items-center justify-center text-3xl font-light text-white z-20">
-    +
-  </button>
-
-  <!-- Alt Navigasyon Menüsü -->
-  <nav class="bottom-nav fixed bottom-0 inset-x-0 flex justify-around py-2.5 z-30">
-    <button onclick="switchTab('day')" id="nav-day" class="flex flex-col items-center text-blue-400 text-xs font-medium">
-      <span class="text-lg mb-0.5">📅</span>Gün
-    </button>
-    <button onclick="switchTab('cash')" id="nav-cash" class="flex flex-col items-center text-gray-400 text-xs font-medium">
-      <span class="text-lg mb-0.5">💰</span>Ciro / Kasa
-    </button>
-    <button onclick="switchTab('customers')" id="nav-customers" class="flex flex-col items-center text-gray-400 text-xs font-medium">
-      <span class="text-lg mb-0.5">👥</span>Müşteriler
-    </button>
-    <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center text-gray-400 text-xs font-medium">
-      <span class="text-lg mb-0.5">⚙️</span>Ayarlar
-    </button>
-  </nav>
-
-  <!-- RANDEVU MODAL -->
-  <div id="bookingModal" class="fixed inset-0 bg-black/80 z-40 hidden flex items-end sm:items-center justify-center p-4">
-    <div class="bg-[#1c1e24] border border-[#2a2d35] w-full max-w-md rounded-2xl p-5 space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 id="modalTitle" class="font-bold text-base">Randevu Detayı</h3>
-        <button onclick="closeModal('bookingModal')" class="text-gray-400 text-xl">&times;</button>
-      </div>
-
-      <input type="hidden" id="editBookingId" />
-      
-      <div>
-        <label class="text-xs text-gray-400">Saat</label>
-        <select id="bookingTime" class="w-full bg-[#121316] border border-gray-700 rounded-xl p-2.5 text-sm mt-1"></select>
-      </div>
-
-      <div>
-        <label class="text-xs text-gray-400">Müşteri Adı Soyadı</label>
-        <input id="bookingCustomer" list="customerSuggestions" type="text" placeholder="Örn: Ahmet Yılmaz"
-          class="w-full bg-[#121316] border border-gray-700 rounded-xl p-2.5 text-sm mt-1" />
-        <datalist id="customerSuggestions"></datalist>
-      </div>
-
-      <div>
-        <label class="text-xs text-gray-400">Telefon (İsteğe Bağlı)</label>
-        <input id="bookingPhone" type="tel" placeholder="05XX XXX XX XX"
-          class="w-full bg-[#121316] border border-gray-700 rounded-xl p-2.5 text-sm mt-1" />
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="text-xs text-gray-400">İşlem</label>
+  <!-- 4. AYARLAR -->
+  <main id="tab-settings" class="hidden">
+    <h2 style="font-size:18px; margin-bottom:14px;">Ayarlar & Yedek</h2>
+    <div class="card">
+      <label>Giriş Şifresini Değiştir (4-6 Hane)</label>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="Yeni şifre" style="margin:0;" />
